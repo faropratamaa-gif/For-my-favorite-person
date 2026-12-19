@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — Little Notes For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #d96b8e;
+      --pink-dark: #c45478;
+      --pink-soft: #e999b3;
+      --olive: #6f7d3b;
+      --olive-dark: #4f5b28;
+      --olive-deep: #3d471d;
+      --cream: #f8f5ec;
+      --cream-muted: rgba(248, 245, 236, 0.85);
+      --shadow-soft: 0 14px 35px rgba(38, 43, 18, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--cream);
+      background: var(--pink);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Secret GM tap hotspot (top-right corner) */
+    #gm-hotspot {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 64px;
+      z-index: 900;
+      background: transparent;
+    }
+
+    /* Floating Music Player */
+    .music-player {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(61, 71, 29, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(248, 245, 236, 0.22);
+      border-radius: 999px;
+      padding: 8px 10px 8px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      max-width: calc(100vw - 36px);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+      width: 16px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: var(--pink-soft);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .music-player.playing .eq-bar:nth-child(1) {
+      animation: eqBounce 0.7s ease-in-out infinite;
+    }
+    .music-player.playing .eq-bar:nth-child(2) {
+      animation: eqBounce 0.55s ease-in-out 0.15s infinite;
+    }
+    .music-player.playing .eq-bar:nth-child(3) {
+      animation: eqBounce 0.8s ease-in-out 0.3s infinite;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .song-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 110px;
+      max-width: 185px;
+    }
+
+    .song-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-artist {
+      font-size: 0.7rem;
+      color: var(--cream-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .play-btn:hover {
+      background: var(--pink-dark);
+      transform: scale(1.06);
+    }
+
+    .play-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      width: 100%;
+    }
+
+    /* SECTION 1: Envelope Intro */
+    .intro-section {
+      min-height: 100vh;
+      background: var(--pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .intro-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 36px;
+    }
+
+    .intro-heading em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope {
+      position: relative;
+      width: min(300px, 80vw);
+      height: 196px;
+      background: var(--olive);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 108px solid var(--olive-dark);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    @media (max-width: 380px) {
+      .envelope-flap {
+        border-left-width: 40vw;
+        border-right-width: 40vw;
+      }
+    }
+
+    .envelope-wrap.opening .envelope-flap {
+      transform: rotateX(170deg);
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      border: 3px solid var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      z-index: 3;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .envelope-wrap.opening .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .envelope-flower {
+      position: absolute;
+      top: -18px;
+      right: 16px;
+      font-size: 1.9rem;
+      transform: rotate(16deg);
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+      pointer-events: none;
+    }
+
+    .tap-hint {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--cream-muted);
+    }
+
+    /* Drip Transitions */
+    .drip-transition {
+      display: block;
+      width: 100%;
+      height: 92px;
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    .drip-transition svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drip-to-olive {
+      background: var(--pink);
+    }
+
+    .drip-to-pink {
+      background: var(--olive);
+    }
+
+    /* Fullscreen Green Drip Overlay on Envelope Open */
+    #open-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--olive);
+      z-index: 1200;
+      transform: translateY(-105%);
+      transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #open-overlay.active {
+      transform: translateY(0%);
+    }
+
+    #open-overlay.leave {
+      transform: translateY(105%);
+    }
+
+    /* SECTION 2: Birthday Letter */
+    .letter-section {
+      background: var(--olive);
+      padding: 64px 24px 96px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .letter-container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .sticker-frame {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 7px;
+      transform: rotate(-4deg);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sticker-hat {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      font-size: 2rem;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+      pointer-events: none;
+    }
+
+    .sticker-balloon {
+      position: absolute;
+      top: -12px;
+      right: -18px;
+      font-size: 1.8rem;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+      pointer-events: none;
+    }
+
+    .sticker-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+    }
+
+    .sticker-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .birthday-title-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .birthday-subtitle {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--pink-soft);
+      margin-bottom: 2px;
+    }
+
+    .birthday-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+      line-height: 1.04;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+    }
+
+    .letter-body {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: var(--cream);
+      white-space: pre-wrap;
+      text-align: left;
+      margin-bottom: 36px;
+    }
+
+    .letter-signature {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--cream-muted);
+    }
+
+    /* SECTION 3: Interactive Notes Bottle */
+    .bottle-section {
+      min-height: 100vh;
+      background: var(--pink);
+      padding: 64px 20px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .bottle-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .bottle-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--cream-muted);
+      margin-bottom: 34px;
+    }
+
+    .bottle-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .bottle {
+      position: relative;
+      width: min(290px, 82vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bottle.shaking {
+      animation: bottleShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes bottleShake {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      12% { transform: rotate(-9deg) translateX(-8px); }
+      24% { transform: rotate(9deg) translateX(8px); }
+      38% { transform: rotate(-7deg) translateX(-6px); }
+      52% { transform: rotate(7deg) translateX(6px); }
+      66% { transform: rotate(-4deg) translateX(-4px); }
+      80% { transform: rotate(4deg) translateX(3px); }
+      92% { transform: rotate(-2deg) translateX(-1px); }
+    }
+
+    .bottle-cork {
+      width: 68px;
+      height: 22px;
+      background: var(--olive-dark);
+      border: 2px solid var(--cream);
+      border-bottom: none;
+      border-radius: 10px 10px 2px 2px;
+      z-index: 2;
+    }
+
+    .bottle-neck {
+      width: 84px;
+      height: 30px;
+      background: rgba(248, 245, 236, 0.2);
+      border-left: 3px solid rgba(248, 245, 236, 0.7);
+      border-right: 3px solid rgba(248, 245, 236, 0.7);
+    }
+
+    .bottle-body {
+      position: relative;
+      width: 100%;
+      min-height: 256px;
+      padding: 20px 18px 22px;
+      border-radius: 56px 56px 36px 36px;
+      background: rgba(248, 245, 236, 0.18);
+      border: 3px solid rgba(248, 245, 236, 0.78);
+      box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.18), var(--shadow-soft);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-end;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .bottle-body::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 16px;
+      width: 14px;
+      height: 110px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .note-tile {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+      border: 2px solid rgba(248, 245, 236, 0.9);
+      transition: transform 0.22s ease, opacity 0.35s ease, filter 0.35s ease, box-shadow 0.22s ease;
+      position: relative;
+      z-index: 2;
+      --rot: 0deg;
+      transform: rotate(var(--rot));
+    }
+
+    .note-tile.tile-olive {
+      background: var(--olive);
+      color: var(--cream);
+    }
+
+    .note-tile.tile-cream {
+      background: var(--cream);
+      color: var(--olive-dark);
+    }
+
+    .note-tile:hover {
+      transform: rotate(var(--rot)) scale(1.1);
+      z-index: 5;
+    }
+
+    .note-tile.opened {
+      opacity: 0.32;
+      filter: grayscale(0.55);
+      transform: rotate(var(--rot)) scale(0.92);
+    }
+
+    .note-tile.picked {
+      box-shadow: 0 0 0 4px rgba(248, 245, 236, 0.95), 0 10px 22px rgba(0, 0, 0, 0.28);
+      transform: rotate(var(--rot)) scale(1.14);
+      z-index: 6;
+    }
+
+    .note-tile.bouncing {
+      animation: tileBounce 0.68s ease-in-out both;
+    }
+
+    @keyframes tileBounce {
+      0%   { transform: translate(0, 0) rotate(var(--rot)); }
+      20%  { transform: translate(var(--tx1, -12px), var(--ty1, -26px)) rotate(calc(var(--rot) - 24deg)); }
+      45%  { transform: translate(var(--tx2, 14px), var(--ty2, -14px)) rotate(calc(var(--rot) + 28deg)); }
+      70%  { transform: translate(var(--tx3, -6px), var(--ty3, -22px)) rotate(calc(var(--rot) - 12deg)); }
+      100% { transform: translate(0, 0) rotate(var(--rot)); }
+    }
+
+    .bottle-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 2px solid rgba(248, 245, 236, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--olive-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: rgba(248, 245, 236, 0.18);
+      color: var(--cream);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1.5px solid rgba(248, 245, 236, 0.45);
+      transition: background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(248, 245, 236, 0.28);
+    }
+
+    .bottle-progress {
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 34, 14, 0.56);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .note-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--cream);
+      color: var(--olive-deep);
+      border-radius: 26px;
+      padding: 28px 24px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .note-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .note-card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--pink);
+      color: var(--cream);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .note-card-label {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    .note-card-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--olive-deep);
+      margin-bottom: 22px;
+      white-space: pre-wrap;
+    }
+
+    .note-card-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .note-card-actions .btn-close {
+      background: rgba(79, 91, 40, 0.12);
+      color: var(--olive-dark);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .note-card-actions .btn-shake-again {
+      background: var(--pink);
+      color: var(--cream);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Game Master (Creator) Modal */
+    .gm-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fdfbf5;
+      color: var(--olive-deep);
+      border-radius: 24px;
+      padding: 26px;
+      text-align: left;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .gm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(79, 91, 40, 0.15);
+    }
+
+    .gm-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      color: var(--olive-dark);
+    }
+
+    .gm-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(79, 91, 40, 0.12);
+      color: var(--olive-dark);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gm-group {
+      margin-bottom: 14px;
+    }
+
+    .gm-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--olive-dark);
+      margin-bottom: 5px;
+    }
+
+    .gm-group input,
+    .gm-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(79, 91, 40, 0.25);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--olive-deep);
+    }
+
+    .gm-group textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .gm-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .gm-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gm-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gm-note-item {
+      display: grid;
+      grid-template-columns: 52px 1fr 34px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .gm-note-del {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(217, 107, 142, 0.16);
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    .gm-hint {
+      font-size: 0.78rem;
+      color: #6a734a;
+      margin-top: 4px;
+    }
+
+    .gm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(79, 91, 40, 0.15);
+    }
+
+    .gm-link-box {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .gm-link-box.visible {
+      display: block;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--olive-deep);
+      color: var(--cream);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 1500;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Secret hotspot for opening Game Master on mobile (5 quick taps) -->
+  <div id="gm-hotspot" aria-hidden="true"></div>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Green drip transition overlay -->
+  <div id="open-overlay" aria-hidden="true"></div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <!-- Floating Music Player -->
+  <div class="music-player" id="music-player">
+    <div class="eq-bars" aria-hidden="true">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+    <div class="song-meta">
+      <span class="song-title" id="ui-song-title">Hannah Montana</span>
+      <span class="song-artist" id="ui-song-artist">Rex Orange County</span>
+    </div>
+    <button class="play-btn" id="play-btn" aria-label="Play or pause music">
+      <svg id="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="pause-icon" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+  </div>
+
+  <!-- SECTION 1: Envelope Intro -->
+  <section class="intro-section" id="intro">
+    <h1 class="intro-heading">i have something <em>for you.</em></h1>
+
+    <div class="envelope-wrap" id="envelope-btn" role="button" tabindex="0" aria-label="Tap the envelope to open">
+      <span class="envelope-flower" aria-hidden="true">🌼</span>
+      <div class="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#d96b8e">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="tap-hint">
+        <span>↳</span>
+        <span>tap the envelope to open</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drip: Pink -> Olive -->
+  <div class="drip-transition drip-to-olive" aria-hidden="true">
+    <svg viewBox="0 0 1440 92" preserveAspectRatio="none">
+      <path fill="#6f7d3b" d="M0,92 L0,36 C60,36 72,72 132,72 C192,72 204,28 276,28 C348,28 360,82 432,82 C504,82 516,32 588,32 C660,32 672,78 756,78 C840,78 852,24 924,24 C996,24 1008,74 1080,74 C1152,74 1164,34 1236,34 C1308,34 1320,80 1392,80 C1416,80 1430,52 1440,46 L1440,92 Z"></path>
+    </svg>
+  </div>
+
+  <!-- SECTION 2: Birthday Letter -->
+  <section class="letter-section" id="letter">
+    <div class="letter-container">
+      <div class="letter-header">
+        <div class="sticker-frame">
+          <span class="sticker-hat" aria-hidden="true">🥳</span>
+          <span class="sticker-balloon" aria-hidden="true">🎈</span>
+          <div class="sticker-inner" id="ui-sticker-inner">🎂</div>
+        </div>
+        <div class="birthday-title-wrap">
+          <div class="birthday-subtitle" id="ui-greeting">Dear you,</div>
+          <h2 class="birthday-title">HAPPY<br />BIRTHDAY</h2>
+        </div>
+      </div>
+
+      <div class="letter-body" id="ui-letter"></div>
+      <div class="letter-signature" id="ui-signature"></div>
+    </div>
+  </section>
+
+  <!-- Drip: Olive -> Pink -->
+  <div class="drip-transition drip-to-pink" aria-hidden="true">
+    <svg viewBox="0 0 1440 92" preserveAspectRatio="none">
+      <path fill="#d96b8e" d="M0,92 L0,40 C70,40 82,78 164,78 C246,78 258,28 340,28 C422,28 434,82 516,82 C598,82 610,34 692,34 C774,34 786,76 868,76 C950,76 962,26 1044,26 C1126,26 1138,80 1220,80 C1302,80 1314,38 1396,38 C1418,38 1432,56 1440,62 L1440,92 Z"></path>
+    </svg>
+  </div>
+
+  <!-- SECTION 3: Interactive Notes Bottle -->
+  <section class="bottle-section" id="bottle-section">
+    <h2 class="bottle-heading">Little notes, just for you</h2>
+    <p class="bottle-sub">give it a little shake, or tap them one by one.</p>
+
+    <div class="bottle-stage">
+      <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Shake the bottle of notes">
+        <div class="bottle-cork"></div>
+        <div class="bottle-neck"></div>
+        <div class="bottle-body" id="bottle-body"></div>
+      </div>
+    </div>
+
+    <div class="bottle-controls">
+      <button class="btn-primary" id="shake-btn">Shake it!</button>
+      <div class="bottle-progress" id="bottle-progress">0 dari 0 catatan terbuka</div>
+      <button class="btn-secondary" id="reset-notes-btn" style="display:none">Reset Catatan</button>
+    </div>
+  </section>
+
+  <!-- Note Modal -->
+  <div class="modal-backdrop" id="note-modal" aria-hidden="true">
+    <div class="note-card" role="dialog" aria-modal="true" aria-labelledby="note-modal-label">
+      <div class="note-card-icon" id="note-modal-icon">💌</div>
+      <div class="note-card-label" id="note-modal-label">little note</div>
+      <div class="note-card-text" id="note-modal-text"></div>
+      <div class="note-card-actions">
+        <button class="btn-close" id="note-close-btn">Tutup</button>
+        <button class="btn-shake-again" id="note-shake-again-btn">Shake Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Master (Creator) Modal -->
+  <div class="modal-backdrop" id="gm-modal" aria-hidden="true">
+    <div class="gm-panel" role="dialog" aria-modal="true" aria-label="Game Master Mode">
+      <div class="gm-header">
+        <h2>Game Master Mode</h2>
+        <button class="gm-close" id="gm-close-btn" aria-label="Tutup panel">×</button>
+      </div>
+
+      <div class="gm-row">
+        <div class="gm-group">
+          <label for="gm-greeting">Nama / Sapaan</label>
+          <input type="text" id="gm-greeting" placeholder="Dear you," />
+        </div>
+        <div class="gm-group">
+          <label for="gm-signature">Tanda Tangan</label>
+          <input type="text" id="gm-signature" placeholder="With love, someone who's glad you exist" />
+        </div>
+      </div>
+
+      <div class="gm-group">
+        <label for="gm-letter">Isi Surat Ulang Tahun</label>
+        <textarea id="gm-letter"></textarea>
+      </div>
+
+      <div class="gm-group">
+        <label for="gm-photo-url">URL Foto Stiker (Opsional)</label>
+        <input type="url" id="gm-photo-url" placeholder="https://example.com/foto.jpg" />
+        <div class="gm-hint">Gunakan link gambar publik agar URL hasil generate tidak kepanjangan.</div>
+      </div>
+
+      <div class="gm-row">
+        <div class="gm-group">
+          <label for="gm-song-title">Judul Lagu</label>
+          <input type="text" id="gm-song-title" />
+        </div>
+        <div class="gm-group">
+          <label for="gm-song-artist">Nama Artis</label>
+          <input type="text" id="gm-song-artist" />
+        </div>
+      </div>
+
+      <div class="gm-group">
+        <label for="gm-audio-url">URL Audio MP3 (Opsional)</label>
+        <input type="url" id="gm-audio-url" placeholder="https://example.com/lagu.mp3" />
+      </div>
+
+      <div class="gm-group">
+        <label>Catatan di Dalam Botol</label>
+        <div class="gm-notes-list" id="gm-notes-list"></div>
+        <button class="btn-secondary" id="gm-add-note-btn" style="color:var(--olive-dark); border-color:rgba(79,91,40,0.3);">+ Tambah Catatan</button>
+      </div>
+
+      <div class="gm-actions">
+        <button class="btn-primary" id="gm-apply-btn">Terapkan Preview</button>
+        <button class="btn-primary" id="gm-gen-link-btn" style="background:var(--pink);">Generate &amp; Salin Link Penerima</button>
+      </div>
+
+      <div class="gm-group gm-link-box" id="gm-link-box">
+        <label for="gm-output-link">Link Penerima (tanpa mode GM)</label>
+        <input type="text" id="gm-output-link" readonly />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_STATE = {
+      greeting: "Dear you,",
+      letter:
+        "Selamat ulang tahun! Semoga tahun baru di hidupmu penuh dengan hal-hal hangat yang bikin kamu tersenyum tanpa sadar.
+
+Terima kasih sudah bertahan sejauh ini, sudah jadi versi dirimu yang tulus, dan sudah membawa banyak cerita baik untuk orang-orang di sekitarmu.
+
+Semoga setiap rencana yang sedang kamu susun pelan-pelan ketemu jalannya, dan di hari-hari yang terasa berat, kamu selalu ingat bahwa ada banyak hal baik yang masih menunggu di depan.",
+      signature: "With love, someone who's glad you exist",
+      photoUrl: "",
+      songTitle: "Hannah Montana",
+      songArtist: "Rex Orange County",
+      audioUrl: "",
+      notes: [
+        { icon: "🤍", text: "Jangan lupa istirahat hari ini. Kamu sudah bekerja keras." },
+        { icon: "✨", text: "Semoga semua hal kecil yang kamu suka selalu datang di waktu yang pas." },
+        { icon: "🎵", text: "Putar lagu favoritmu lebih kencang hari ini, ini harimu!" },
+        { icon: "🎁", text: "Hadiah terbaik buatmu tahun ini: hati yang tenang dan tawa yang lepas." },
+        { icon: "🌈", text: "Setelah hari yang mendung, selalu ada warna baik yang menunggu." },
+        { icon: "☕", text: "Waktunya traktir diri sendiri minuman atau makanan kesukaanmu." },
+        { icon: "🌸", text: "Terima kasih sudah tumbuh sejauh ini dengan caramu sendiri." },
+        { icon: "⭐", text: "Bangga sama kamu, bahkan untuk langkah-langkah kecil yang jarang terlihat." }
+      ]
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    const openedIndices = new Set();
+    let isShaking = false;
+    let lastPickedIdx = -1;
+    let isPlaying = false;
+
+    const audio = document.getElementById("bg-audio");
+    const musicPlayer = document.getElementById("music-player");
+    const playBtn = document.getElementById("play-btn");
+    const playIcon = document.getElementById("play-icon");
+    const pauseIcon = document.getElementById("pause-icon");
+    const bottle = document.getElementById("bottle");
+    const bottleBody = document.getElementById("bottle-body");
+    const shakeBtn = document.getElementById("shake-btn");
+    const resetNotesBtn = document.getElementById("reset-notes-btn");
+    const bottleProgress = document.getElementById("bottle-progress");
+    const noteModal = document.getElementById("note-modal");
+    const noteModalIcon = document.getElementById("note-modal-icon");
+    const noteModalText = document.getElementById("note-modal-text");
+    const gmModal = document.getElementById("gm-modal");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    // Safe UTF-8 base64url encode/decode for URL hash
+    function encodeStateToHash(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeStateFromHash(str) {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+      const bin = atob(b64 + pad);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function loadStateFromUrl() {
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#state=")) {
+        try {
+          const decoded = decodeStateFromHash(hash.slice(7));
+          if (decoded && typeof decoded === "object") {
+            state = {
+              ...structuredClone(DEFAULT_STATE),
+              ...decoded,
+              notes: Array.isArray(decoded.notes) && decoded.notes.length ? decoded.notes : structuredClone(DEFAULT_STATE.notes)
+            };
+          }
+        } catch (err) {
+          console.warn("Gagal membaca state dari URL hash:", err);
+        }
+      }
+    }
+
+    function renderContent() {
+      document.getElementById("ui-greeting").textContent = state.greeting || "Dear you,";
+      document.getElementById("ui-letter").textContent = state.letter || "";
+      document.getElementById("ui-signature").textContent = state.signature || "";
+      document.getElementById("ui-song-title").textContent = state.songTitle || "Hannah Montana";
+      document.getElementById("ui-song-artist").textContent = state.songArtist || "Rex Orange County";
+
+      const stickerInner = document.getElementById("ui-sticker-inner");
+      if (state.photoUrl && state.photoUrl.trim()) {
+        stickerInner.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = state.photoUrl.trim();
+        img.alt = "Birthday sticker";
+        img.onerror = () => {
+          stickerInner.textContent = "🎂";
+        };
+        stickerInner.appendChild(img);
+      } else {
+        stickerInner.textContent = "🎂";
+      }
+
+      if (state.audioUrl && state.audioUrl.trim()) {
+        if (audio.src !== state.audioUrl.trim()) {
+          audio.src = state.audioUrl.trim();
+        }
+      } else {
+        audio.removeAttribute("src");
+      }
+
+      renderBottleTiles();
+    }
+
+    function updateProgress() {
+      const total = state.notes.length;
+      const opened = openedIndices.size;
+      if (total > 0 && opened >= total) {
+        bottleProgress.textContent = `Semua ${total} catatan sudah terbuka!`;
+        resetNotesBtn.style.display = "inline-block";
+      } else {
+        bottleProgress.textContent = `${opened} dari ${total} catatan terbuka`;
+        resetNotesBtn.style.display = opened > 0 ? "inline-block" : "none";
+      }
+    }
+
+    function renderBottleTiles() {
+      bottleBody.innerHTML = "";
+      state.notes.forEach((note, idx) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "note-tile " + (idx % 2 === 0 ? "tile-olive" : "tile-cream");
+        if (openedIndices.has(idx)) tile.classList.add("opened");
+        if (idx === lastPickedIdx) tile.classList.add("picked");
+        const rot = ((idx * 17) % 24) - 12;
+        tile.style.setProperty("--rot", rot + "deg");
+        tile.textContent = note.icon || "💌";
+        tile.setAttribute("aria-label", `Buka catatan ${idx + 1}`);
+        tile.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isShaking) return;
+          openNoteModal(idx);
+        });
+        bottleBody.appendChild(tile);
+      });
+      updateProgress();
+    }
+
+    function openNoteModal(idx) {
+      const note = state.notes[idx];
+      if (!note) return;
+      openedIndices.add(idx);
+      lastPickedIdx = idx;
+      renderBottleTiles();
+
+      noteModalIcon.textContent = note.icon || "💌";
+      noteModalText.textContent = note.text || "";
+      noteModal.classList.add("open");
+      noteModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeNoteModal() {
+      noteModal.classList.remove("open");
+      noteModal.setAttribute("aria-hidden", "true");
+    }
+
+    function triggerShake() {
+      if (isShaking || state.notes.length === 0) return;
+
+      // If all opened, reset automatically before shaking again
+      if (openedIndices.size >= state.notes.length) {
+        openedIndices.clear();
+        lastPickedIdx = -1;
+        renderBottleTiles();
+      }
+
+      isShaking = true;
+      shakeBtn.disabled = true;
+      shakeBtn.textContent = "Shaking...";
+      closeNoteModal();
+
+      bottle.classList.remove("shaking");
+      void bottle.offsetWidth;
+      bottle.classList.add("shaking");
+
+      const tiles = bottleBody.querySelectorAll(".note-tile");
+      tiles.forEach((tile) => {
+        tile.classList.remove("bouncing");
+        tile.style.setProperty("--tx1", (Math.random() * 26 - 13).toFixed(0) + "px");
+        tile.style.setProperty("--ty1", (-18 - Math.random() * 22).toFixed(0) + "px");
+        tile.style.setProperty("--tx2", (Math.random() * 26 - 13).toFixed(0) + "px");
+        tile.style.setProperty("--ty2", (-8 - Math.random() * 18).toFixed(0) + "px");
+        tile.style.setProperty("--tx3", (Math.random() * 18 - 9).toFixed(0) + "px");
+        tile.style.setProperty("--ty3", (-12 - Math.random() * 16).toFixed(0) + "px");
+        void tile.offsetWidth;
+        tile.classList.add("bouncing");
+      });
+
+      const unopened = state.notes
+        .map((_, idx) => idx)
+        .filter((idx) => !openedIndices.has(idx));
+      const pool = unopened.length ? unopened : state.notes.map((_, idx) => idx);
+      const pickedIdx = pool[Math.floor(Math.random() * pool.length)];
+
+      setTimeout(() => {
+        bottle.classList.remove("shaking");
+        tiles.forEach((t) => t.classList.remove("bouncing"));
+        isShaking = false;
+        shakeBtn.disabled = false;
+        shakeBtn.textContent = "Shake it!";
+        openNoteModal(pickedIdx);
+      }, 740);
+    }
+
+    // Envelope Open Transition
+    const envelopeBtn = document.getElementById("envelope-btn");
+    const openOverlay = document.getElementById("open-overlay");
+
+    function openEnvelope() {
+      envelopeBtn.classList.add("opening");
+      setTimeout(() => {
+        openOverlay.classList.add("active");
+        setTimeout(() => {
+          document.getElementById("letter").scrollIntoView({ behavior: "auto" });
+          openOverlay.classList.add("leave");
+          setTimeout(() => {
+            openOverlay.classList.remove("active", "leave");
+            envelopeBtn.classList.remove("opening");
+          }, 700);
+        }, 460);
+      }, 280);
+    }
+
+    envelopeBtn.addEventListener("click", openEnvelope);
+    envelopeBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    // Music player toggle
+    playBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      musicPlayer.classList.toggle("playing", isPlaying);
+      playIcon.style.display = isPlaying ? "none" : "block";
+      pauseIcon.style.display = isPlaying ? "block" : "none";
+      if (audio.src) {
+        if (isPlaying) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      }
+    });
+
+    // Bottle & Modal events
+    shakeBtn.addEventListener("click", triggerShake);
+    bottle.addEventListener("click", triggerShake);
+    bottle.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerShake();
+      }
+    });
+
+    resetNotesBtn.addEventListener("click", () => {
+      openedIndices.clear();
+      lastPickedIdx = -1;
+      renderBottleTiles();
+      showToast("Semua catatan sudah direset");
+    });
+
+    document.getElementById("note-close-btn").addEventListener("click", closeNoteModal);
+    document.getElementById("note-shake-again-btn").addEventListener("click", triggerShake);
+    noteModal.addEventListener("click", (e) => {
+      if (e.target === noteModal) closeNoteModal();
+    });
+
+    // Game Master Mode
+    const gmGreeting = document.getElementById("gm-greeting");
+    const gmSignature = document.getElementById("gm-signature");
+    const gmLetter = document.getElementById("gm-letter");
+    const gmPhotoUrl = document.getElementById("gm-photo-url");
+    const gmSongTitle = document.getElementById("gm-song-title");
+    const gmSongArtist = document.getElementById("gm-song-artist");
+    const gmAudioUrl = document.getElementById("gm-audio-url");
+    const gmNotesList = document.getElementById("gm-notes-list");
+    const gmLinkBox = document.getElementById("gm-link-box");
+    const gmOutputLink = document.getElementById("gm-output-link");
+
+    function renderGmNotesEditor(notes) {
+      gmNotesList.innerHTML = "";
+      notes.forEach((n) => {
+        const row = document.createElement("div");
+        row.className = "gm-note-item";
+        row.innerHTML = `
+          <input type="text" class="gm-note-icon" value="${(n.icon || "💌").replace(/"/g, "&quot;")}" aria-label="Ikon catatan" />
+          <input type="text" class="gm-note-text" value="${(n.text || "").replace(/"/g, "&quot;")}" placeholder="Tulis pesan singkat..." aria-label="Teks catatan" />
+          <button type="button" class="gm-note-del" aria-label="Hapus catatan">×</button>
+        `;
+        row.querySelector(".gm-note-del").addEventListener("click", () => {
+          row.remove();
+        });
+        gmNotesList.appendChild(row);
+      });
+    }
+
+    function openGmModal() {
+      gmGreeting.value = state.greeting || "";
+      gmSignature.value = state.signature || "";
+      gmLetter.value = state.letter || "";
+      gmPhotoUrl.value = state.photoUrl || "";
+      gmSongTitle.value = state.songTitle || "";
+      gmSongArtist.value = state.songArtist || "";
+      gmAudioUrl.value = state.audioUrl || "";
+      renderGmNotesEditor(state.notes);
+      gmLinkBox.classList.remove("visible");
+      gmModal.classList.add("open");
+      gmModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeGmModal() {
+      gmModal.classList.remove("open");
+      gmModal.setAttribute("aria-hidden", "true");
+    }
+
+    function collectGmState() {
+      const notes = [];
+      gmNotesList.querySelectorAll(".gm-note-item").forEach((row) => {
+        const icon = row.querySelector(".gm-note-icon").value.trim() || "💌";
+        const text = row.querySelector(".gm-note-text").value.trim();
+        if (text) notes.push({ icon, text });
+      });
+      return {
+        greeting: gmGreeting.value.trim() || "Dear you,",
+        signature: gmSignature.value.trim(),
+        letter: gmLetter.value,
+        photoUrl: gmPhotoUrl.value.trim(),
+        songTitle: gmSongTitle.value.trim() || "Hannah Montana",
+        songArtist: gmSongArtist.value.trim() || "Rex Orange County",
+        audioUrl: gmAudioUrl.value.trim(),
+        notes: notes.length ? notes : structuredClone(DEFAULT_STATE.notes)
+      };
+    }
+
+    document.getElementById("gm-close-btn").addEventListener("click", closeGmModal);
+    gmModal.addEventListener("click", (e) => {
+      if (e.target === gmModal) closeGmModal();
+    });
+
+    document.getElementById("gm-add-note-btn").addEventListener("click", () => {
+      const row = document.createElement("div");
+      row.className = "gm-note-item";
+      row.innerHTML = `
+        <input type="text" class="gm-note-icon" value="💌" aria-label="Ikon catatan" />
+        <input type="text" class="gm-note-text" value="" placeholder="Tulis pesan singkat..." aria-label="Teks catatan" />
+        <button type="button" class="gm-note-del" aria-label="Hapus catatan">×</button>
+      `;
+      row.querySelector(".gm-note-del").addEventListener("click", () => row.remove());
+      gmNotesList.appendChild(row);
+    });
+
+    document.getElementById("gm-apply-btn").addEventListener("click", () => {
+      state = collectGmState();
+      openedIndices.clear();
+      lastPickedIdx = -1;
+      renderContent();
+      closeGmModal();
+      showToast("Preview diperbarui");
+    });
+
+    document.getElementById("gm-gen-link-btn").addEventListener("click", async () => {
+      state = collectGmState();
+      openedIndices.clear();
+      lastPickedIdx = -1;
+      renderContent();
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const hash = encodeStateToHash(state);
+      const shareUrl = `${baseUrl}#state=${hash}`;
+
+      gmOutputLink.value = shareUrl;
+      gmLinkBox.classList.add("visible");
+      gmOutputLink.select();
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Link penerima berhasil disalin!");
+      } catch {
+        showToast("Link dibuat! Silakan salin manual.");
+      }
+    });
+
+    // Triggers for GM mode: Ctrl+Shift+G, 5 taps top-right, or ?mode=gm / #gm
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "g") {
+        e.preventDefault();
+        openGmModal();
+      } else if (e.key === "Escape") {
+        closeNoteModal();
+        closeGmModal();
+      }
+    });
+
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("gm-hotspot").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => (tapCount = 0), 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openGmModal();
+      }
+    });
+
+    // Init
+    loadStateFromUrl();
+    renderContent();
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "gm" || window.location.hash === "#gm") {
+      openGmModal();
+    }
+  </script>
+</body>
+</html>
